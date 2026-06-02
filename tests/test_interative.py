@@ -3,7 +3,7 @@ Unit test file.
 """
 
 import unittest
-from typing import Callable
+from typing import Callable, cast
 
 from advanced_askai.chatgpt import ChatGpt
 from advanced_askai.constants import FAST_MODEL
@@ -30,6 +30,23 @@ def _fake_prompt_generator(return_values: list[str]) -> Callable[[], str]:
 
 class InteractiveSessionTester(unittest.TestCase):
     """Main tester class."""
+
+    def test_exit_command_is_case_insensitive(self) -> None:
+        """Interactive exit should accept the user-entered casing from zcmds#5."""
+        messages: list[str] = []
+
+        internal_interactive_chat_session(
+            chatbot=cast(ChatGpt, object()),
+            prompts=[],
+            outstream=ConsoleStream(),
+            as_json=False,
+            no_stream=True,
+            check=False,
+            prompt_input_func=_fake_prompt_generator(["Exit"]),
+            status_print_func=messages.append,
+        )
+
+        self.assertEqual(["Exited due to 'exit' command"], messages)
 
     @unittest.skipUnless(
         IS_AUTHENTICATED, "Authentication required to run this unit test"

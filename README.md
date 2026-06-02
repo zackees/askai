@@ -64,5 +64,6 @@ Run `./lint.sh` to find linting errors using `pylint`, `flake8` and `mypy`.
 
 # Releases
 
+  * 1.0.3 - Treat interactive `exit` case-insensitively.
   * 1.0.2 - Fixes openai dependency break: `openai>=1.3.7,<=1.55.3`
   * 1.0.1 - If the max tokens goes negative, just set it to 16000.
