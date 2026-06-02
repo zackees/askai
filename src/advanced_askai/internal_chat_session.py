@@ -91,7 +91,7 @@ def internal_interactive_chat_session(
             next_prompt = prompt_input_func()
             prompts.append(next_prompt)
             continue
-        elif new_cmd == "exit":
+        elif new_cmd.casefold() == "exit":
             status_print_func("Exited due to 'exit' command")
             return
         assert len(prompts) % 2 == 1, "Prompt count should be odd"
